@@ -638,6 +638,221 @@ int SinglyCLL<T> :: Count()
 }
 
 //======================================================================================================================//
+//==================================================== START: Stack ====================================================//
+//======================================================================================================================//
+
+template <class T>
+class Stack
+{
+    private:
+        struct Snode<T> *first;
+        int iCount;
+    public:
+        Stack();
+        void push(T iNo);
+        T pop();
+        void Display();
+        int Count();
+};
+
+//--------------------------------------------------------------------------
+// Stack : Constructor created
+// Runs automatically when object is created
+//--------------------------------------------------------------------------
+
+template <class T>
+Stack<T> :: Stack()
+{
+    cout<<"Stack object gets created Successfully\n";
+    
+    first = nullptr;
+    iCount = 0;
+}
+
+//--------------------------------------------------------------------------
+// Stack : Push operation starts here
+// Adds new element at the top of stack
+//--------------------------------------------------------------------------
+
+template <class T>
+void Stack<T> :: push(T No)
+{
+    struct Snode<T> *newn = nullptr;
+
+    newn = new Snode<T>;
+
+    newn->data = No;
+    newn->next = nullptr;
+
+    newn->next = first;
+    first = newn;
+
+    iCount++;
+}
+
+//--------------------------------------------------------------------------
+// Stack : Pop operation starts here
+// Removes top element of stack and returns that value
+//--------------------------------------------------------------------------
+
+template <class T>
+T Stack<T> :: pop()
+{
+    T iRet;
+    struct Snode<T> *temp = nullptr;
+
+    if(first == nullptr)
+    {
+        cout<<"Stack is empty\n";
+        return T();
+    }
+    else
+    {
+        iRet = first->data;
+
+        temp = first;
+        first = first -> next;
+        delete temp;
+
+        iCount--;
+
+        return iRet;
+    }
+}
+
+//--------------------------------------------------------------------------
+// Stack : Display operation starts here
+// Displays all the elements present in stack
+//--------------------------------------------------------------------------
+
+template <class T>
+void Stack<T> :: Display()
+{
+    struct Snode<T> * temp = nullptr;
+
+    temp = first;
+
+    while(temp != nullptr)
+    {
+        cout<<temp->data<<"\n";
+        temp = temp->next;
+    }
+
+    cout<<endl;
+}
+
+//--------------------------------------------------------------------------
+// Stack : Count operation starts here
+// Counts the total number of elements presents in stack
+//--------------------------------------------------------------------------
+
+template <class T>
+int Stack<T> :: Count()
+{
+    return iCount;
+}
+
+//======================================================================================================================//
+//==================================================== START: Queue ====================================================//
+//======================================================================================================================//
+
+template<class T>
+class Queue
+{
+    private:
+        int iCount;
+        struct Snode<T> *first;
+
+    public:
+        Queue();
+        void Enqueue(T iNo);
+        T Dequeue();
+        void Display();
+        int Count();
+};
+
+template<class T>
+Queue<T> ::Queue()
+{
+    cout<<"Queue object gets created successfully\n";
+    iCount = 0;
+    first = nullptr;
+}
+template<class T>
+void Queue<T> :: Enqueue(T iNo)
+{
+    struct Snode<T> *newn = nullptr;
+    struct Snode<T> *temp = nullptr;
+
+    newn = new struct Snode<T>;
+
+    newn -> Data = iNo;
+    newn -> next = nullptr;
+
+    if(first == nullptr)
+    {
+        first = newn;
+    }
+    else
+    {
+        temp = first;
+
+        while(temp -> next != nullptr)
+        {
+            temp = temp->next;
+        }
+
+        temp->next = newn;
+    }
+
+    iCount++;
+}
+
+template<class T>
+T Queue<T> :: Dequeue()
+{
+    struct Snode<T> *temp = nullptr;
+    T iRet = T();
+
+    if(first == nullptr)
+    {
+        cout<<"Queue is Empty";
+        return T();
+    }
+
+    else
+    {
+        iRet = first->Data;
+        temp = first;
+        first = first -> next;
+        delete temp;
+
+        iCount--;
+        return iRet;
+    }
+}
+template<class T>
+void Queue<T> :: Display()
+{
+    struct Snode<T> *temp = nullptr;
+    temp = first;
+
+    while(temp != nullptr)
+    {
+        cout<<"| "<<temp->Data<<" | \n";
+        temp = temp -> next;
+    }
+
+    cout<<"\n";
+}
+
+template<class T>
+int Queue<T> :: Count()
+{
+    return iCount;
+}
+
+//======================================================================================================================//
 //=============================== START: Node and Doubly Linear Linked List (DoublyLLL) ================================//
 //======================================================================================================================//
 
